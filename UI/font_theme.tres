@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://ccc2182w7uvkq"]
+
+[ext_resource type="FontFile" uid="uid://c4840tp05kui6" path="res://UI/font/homespun.ttf" id="1_w47ih"]
+
+[resource]
+Label/colors/font_color = Color(0, 0, 0, 1)
+Label/font_sizes/font_size = 10
+Label/fonts/font = ExtResource("1_w47ih")

@@ -27,9 +27,7 @@ var is_animating: bool = false
 
 
 func _ready() -> void:
-	reset_round()
-	_populate_hand()
-
+	redraw_hand()
 
 func _process(_delta: float) -> void:
 	if not dragged_card:
@@ -40,12 +38,13 @@ func _process(_delta: float) -> void:
 
 	if not card_dragging_active and target_pos.distance_to(drag_start_pos) >= drag_threshold:
 		dragged_card.modulate.a = 0.75
+		dragged_card.z_index = 0
 		card_dragging_active = true
 
 	if card_dragging_active:
+		dragged_card.z_index = 10
 		dragged_card.global_position = target_pos.clamp(Vector2.ZERO, screen_size)
-
-
+	
 func _input(event: InputEvent) -> void:
 	# Always let an active drag release cleanly, even if a tween is running
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.is_pressed():
@@ -68,11 +67,26 @@ func _input(event: InputEvent) -> void:
 				_on_card_pressed(clicked_card)
 
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.is_pressed() and not dragged_card:
-		reset_round()
+		redraw_hand()
 
-func reset_round() -> void:
-	discards_remaining = max_discards
+func redraw_hand(reset_discards: bool = true) -> void:
+	if is_animating:
+		return
+	
+	if reset_discards:
+		discards_remaining = max_discards
+	
 	selected_cards.clear()
+	hovered_card = null
+	dragged_card = null
+	card_dragging_active = false
+
+	for card in hand_cards:
+		if is_instance_valid(card):
+			card.queue_free()
+	hand_cards.clear()
+
+	_populate_hand()
 
 func discard_selected_cards() -> void:
 	if is_animating or selected_cards.is_empty() or discards_remaining <= 0:
@@ -170,18 +184,18 @@ func _populate_hand() -> void:
 	var spawn_index := 0
 	while hand_cards.size() < max_hand_size:
 		var new_card: Node2D = card_scene.instantiate()
-		new_card.data = available_cards.pick_random().duplicate()
+		new_card.card_data = available_cards.pick_random().duplicate()
 		add_child(new_card)
 
 		var slot_index := hand_cards.size()
 		var target_pos := Vector2(slot_index * card_spacing, 0.0)
 
-		new_card.position = target_pos + Vector2(0.0, 80.0)
+		new_card.position = target_pos + Vector2(0.0, 120.0)
 		hand_cards.append(new_card)
 
 		var tween := create_tween()
 		tween.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
-		tween.tween_property(new_card, "position", target_pos, pop_in_duration).set_delay(spawn_index * 0.2)
+		tween.tween_property(new_card, "position", target_pos, pop_in_duration).set_delay(spawn_index * 0.1)
 		last_spawn_tween = tween
 		spawn_index += 1
 
@@ -256,7 +270,6 @@ func _on_card_pressed(card: Node2D) -> void:
 	dragged_card = card
 	card_dragging_active = false
 	drag_start_pos = _get_card_rest_global_pos(card)
-	card.z_index = 10
 	drag_offset = get_global_mouse_position() - card.global_position
 
 func _on_card_released(card: Node2D) -> void:

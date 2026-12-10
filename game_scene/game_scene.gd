@@ -12,6 +12,5 @@ func _on_card_drag_released(card: Node2D, global_pos: Vector2) -> void:
 	# if not landed on a relevant character, we return and just run below return card to hand
 	
 	hand_manager.return_card_to_hand(card)
-	
-	
+
 	

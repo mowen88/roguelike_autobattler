@@ -6,4 +6,6 @@
 [resource]
 script = ExtResource("1_nrxca")
 background = ExtResource("1_vrss2")
+title_string = "Yellow Card"
+description_string = "This bit tells you all about the unit in question with placeholder text."
 metadata/_custom_type_script = "uid://ci6qicksfwn7i"

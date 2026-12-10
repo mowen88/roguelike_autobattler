@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://crx2e7xtemwd3"]
+
+[ext_resource type="Script" uid="uid://21gkl75uu2y6" path="res://game_scene/card_scene/card_scene.gd" id="1_5v7yn"]
+[ext_resource type="Theme" uid="uid://ccc2182w7uvkq" path="res://UI/font_theme.tres" id="2_5v7yn"]
+[ext_resource type="Texture2D" uid="uid://k15gjxlw31jo" path="res://game_scene/card_scene/card_images/characters/pink.png" id="2_6ueco"]
+[ext_resource type="Texture2D" uid="uid://si6ihwbop75e" path="res://game_scene/card_scene/card_images/backgrounds/pink.png" id="2_7cu16"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3ohh"]
+size = Vector2(64, 96)
+
+[node name="Card" type="Area2D" unique_id=2098342898]
+collision_mask = 0
+script = ExtResource("1_5v7yn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1004748909]
+shape = SubResource("RectangleShape2D_c3ohh")
+
+[node name="BackgroundImage" type="Sprite2D" parent="." unique_id=1284056488]
+texture = ExtResource("2_7cu16")
+
+[node name="TitleLabel" type="Label" parent="." unique_id=170256282]
+anchors_preset = -1
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -44.0
+offset_right = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_5v7yn")
+text = "Placeholder"
+horizontal_alignment = 1
+
+[node name="CharacterImage" type="Sprite2D" parent="." unique_id=1246535870]
+position = Vector2(0, -12)
+texture = ExtResource("2_6ueco")

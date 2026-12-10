@@ -2,8 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://trukfrs6bala" path="res://game_scene/card_scene/card_images/backgrounds/blue.png" id="1_sb7xo"]
 [ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="1_y7chd"]
+[ext_resource type="Texture2D" uid="uid://11g7khet8bp6" path="res://game_scene/card_scene/card_images/characters/blue.png" id="2_35nis"]
 
 [resource]
 script = ExtResource("1_y7chd")
 background = ExtResource("1_sb7xo")
+title_string = "Blue Card"
+character_image = ExtResource("2_35nis")
+description_string = "This bit tells you all about the unit in question with placeholder text."
 metadata/_custom_type_script = "uid://ci6qicksfwn7i"

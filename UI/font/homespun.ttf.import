@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://c4840tp05kui6"
-path="res://.godot/imported/homespun.ttf-defbdc2a6ffce9569ad098098552dbca.fontdata"
+path="res://.godot/imported/homespun.ttf-90bf56d3c4d1339a4f7d49755e59a300.fontdata"
 
 [deps]
 
-source_file="res://font/homespun.ttf"
-dest_files=["res://.godot/imported/homespun.ttf-defbdc2a6ffce9569ad098098552dbca.fontdata"]
+source_file="res://UI/font/homespun.ttf"
+dest_files=["res://.godot/imported/homespun.ttf-90bf56d3c4d1339a4f7d49755e59a300.fontdata"]
 
 [params]
 
