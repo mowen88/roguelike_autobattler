@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cf1eaka5im36p"]
+
+[ext_resource type="Script" uid="uid://bt02g7ygvmm7g" path="res://game_scene/hand_manager/hand_manager.gd" id="1_m1k14"]
+[ext_resource type="PackedScene" uid="uid://crx2e7xtemwd3" path="res://game_scene/card/card_scene.tscn" id="1_n4lbc"]
+
+[node name="GameScene" type="Node2D" unique_id=1284440777]
+
+[node name="OverlayGUI" type="CanvasLayer" parent="." unique_id=1273285942]
+
+[node name="HandManager" type="Node2D" parent="." unique_id=1740571986]
+script = ExtResource("1_m1k14")
+
+[node name="Card" parent="HandManager" unique_id=1542695195 instance=ExtResource("1_n4lbc")]
+position = Vector2(150, 80)
+
+[node name="Card2" parent="HandManager" unique_id=1765631013 instance=ExtResource("1_n4lbc")]
+position = Vector2(197, 83)

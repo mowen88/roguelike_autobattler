@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://cf1eaka5im36p"]
+
+[ext_resource type="FontFile" uid="uid://c4840tp05kui6" path="res://font/homespun.ttf" id="1_05euk"]
+[ext_resource type="Script" uid="uid://djwaiwdddkypi" path="res://game_scene/game_scene.gd" id="1_8l73x"]
+[ext_resource type="Script" uid="uid://bt02g7ygvmm7g" path="res://game_scene/hand_manager/hand_manager.gd" id="1_m1k14"]
+[ext_resource type="PackedScene" uid="uid://crx2e7xtemwd3" path="res://game_scene/card_scene/card_scene.tscn" id="1_n4lbc"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="2_7ps1j"]
+[ext_resource type="Resource" uid="uid://b83lx308bqmfa" path="res://game_scene/card_scene/card_data/blue_card.tres" id="3_k340r"]
+[ext_resource type="Resource" uid="uid://clf1osi6bs58o" path="res://game_scene/card_scene/card_data/yellow_card.tres" id="4_e0oqy"]
+[ext_resource type="Resource" uid="uid://bcu35yv33s0tv" path="res://game_scene/card_scene/card_data/pink_card.tres" id="5_e0oqy"]
+
+[node name="GameScene" type="Node2D" unique_id=1284440777]
+script = ExtResource("1_8l73x")
+
+[node name="HandManager" type="Node2D" parent="." unique_id=1740571986]
+position = Vector2(108, 150)
+script = ExtResource("1_m1k14")
+card_scene = ExtResource("1_n4lbc")
+available_cards = Array[ExtResource("2_7ps1j")]([ExtResource("3_k340r"), ExtResource("5_e0oqy"), ExtResource("4_e0oqy")])
+pop_in_duration = 0.25
+
+[node name="DiscardButton" type="Button" parent="." unique_id=515587221]
+offset_left = 22.0
+offset_top = 141.0
+offset_right = 62.0
+offset_bottom = 159.0
+theme_override_fonts/font = ExtResource("1_05euk")
+theme_override_font_sizes/font_size = 10
+text = "Discard"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=97299903]
+offset_left = 136.0
+offset_top = 12.0
+offset_right = 292.0
+offset_bottom = 112.0
+color = Color(0, 0, 0, 1)

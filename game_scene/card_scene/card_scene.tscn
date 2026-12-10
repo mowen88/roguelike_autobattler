@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://crx2e7xtemwd3"]
+
+[ext_resource type="Script" uid="uid://21gkl75uu2y6" path="res://game_scene/card_scene/card_scene.gd" id="1_5v7yn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3ohh"]
+size = Vector2(32, 48)
+
+[node name="Card" type="Area2D" unique_id=2098342898]
+collision_mask = 0
+script = ExtResource("1_5v7yn")
+
+[node name="BackgroundImage" type="Sprite2D" parent="." unique_id=1284056488]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1004748909]
+shape = SubResource("RectangleShape2D_c3ohh")

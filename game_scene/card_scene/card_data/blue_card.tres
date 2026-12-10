@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://b83lx308bqmfa"]
+
+[ext_resource type="Texture2D" uid="uid://trukfrs6bala" path="res://game_scene/card_scene/card_images/backgrounds/blue.png" id="1_sb7xo"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="1_y7chd"]
+
+[resource]
+script = ExtResource("1_y7chd")
+background = ExtResource("1_sb7xo")
+metadata/_custom_type_script = "uid://ci6qicksfwn7i"
