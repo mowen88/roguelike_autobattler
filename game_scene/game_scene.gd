@@ -73,18 +73,24 @@ func _on_card_drag_released(card: Node2D, global_pos: Vector2) -> void:
 		return
 
 	var screen_pos: Vector2 = get_viewport().get_canvas_transform() * global_pos
-	var discard_rect: Rect2 = discard_button.get_global_rect().grow(4.0)
-	var play_rect: Rect2 = play_button.get_global_rect().grow(4.0)
+	var discard_rect: Rect2 = discard_button.get_global_rect().grow(2.0)
+	var play_rect: Rect2 = play_button.get_global_rect().grow(2.0)
 
-	if hand_manager.is_buff_card(card) and play_rect.has_point(screen_pos):
+	if play_rect.has_point(screen_pos):
+		if not hand_manager.is_buff_card(card):
+			hand_manager.return_card_to_hand(card)
+			return
 		if hand_manager.is_animating:
 			hand_manager.return_card_to_hand(card)
 			return
 		await _activate_buff_cards([card])
-	elif discard_rect.has_point(screen_pos) and not discard_button.disabled:
+		return
+
+	if discard_rect.has_point(screen_pos) and not discard_button.disabled:
 		await hand_manager.discard_card(card)
-	else:
-		hand_manager.return_card_to_hand(card)
+		return
+
+	hand_manager.return_card_to_hand(card)
 
 func _on_play_button_pressed() -> void:
 	if hand_manager.is_animating:
