@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dngmh5chqeyt4"]
+
+[ext_resource type="Texture2D" uid="uid://dfcawn1rv4gas" path="res://game_scene/card_scene/card_images/backgrounds/buff.png" id="1_r4ox7"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="2_47pj5"]
+
+[resource]
+script = ExtResource("2_47pj5")
+id = "Buff"
+draw_weight = 20.0
+background = ExtResource("1_r4ox7")
+title_string = "Upgrade"
+description_string = "This bit tells you all about the unit in question with placeholder text."
+metadata/_custom_type_script = "uid://ci6qicksfwn7i"

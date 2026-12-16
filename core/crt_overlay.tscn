@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bonrkpmirwmri"]
+
+[ext_resource type="Shader" uid="uid://425rxubc5e1k" path="res://core/shaders/crt_shader.gdshader" id="1_cdol3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kyj0s"]
+shader = ExtResource("1_cdol3")
+shader_parameter/curvature = 0.0
+shader_parameter/scanline_count = 180.0
+shader_parameter/scanline_intensity = 0.35
+shader_parameter/aberration = 0.0015
+shader_parameter/mask_strength = 0.15
+shader_parameter/brightness = 2.0
+shader_parameter/vignette_strength = 0.05
+shader_parameter/flicker_amount = 0.01
+shader_parameter/flicker_speed = 60.0
+
+[node name="CrtOverlay" type="CanvasLayer" unique_id=199892121]
+layer = 100
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2076207320]
+material = SubResource("ShaderMaterial_kyj0s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

@@ -5,26 +5,40 @@
 [ext_resource type="Script" uid="uid://bt02g7ygvmm7g" path="res://game_scene/hand_manager/hand_manager.gd" id="1_m1k14"]
 [ext_resource type="PackedScene" uid="uid://crx2e7xtemwd3" path="res://game_scene/card_scene/card_scene.tscn" id="1_n4lbc"]
 [ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="2_7ps1j"]
+[ext_resource type="Shader" uid="uid://6rp8n76n4a2g" path="res://core/shaders/noise_shader.gdshader" id="2_mw77h"]
 [ext_resource type="Resource" uid="uid://b83lx308bqmfa" path="res://game_scene/card_scene/card_data/blue_card.tres" id="3_k340r"]
 [ext_resource type="Resource" uid="uid://clf1osi6bs58o" path="res://game_scene/card_scene/card_data/yellow_card.tres" id="4_e0oqy"]
 [ext_resource type="Resource" uid="uid://bcu35yv33s0tv" path="res://game_scene/card_scene/card_data/pink_card.tres" id="5_e0oqy"]
+[ext_resource type="Resource" uid="uid://d3o4gjy7wxenj" path="res://game_scene/card_scene/card_data/purple_card.tres" id="10_fx1fl"]
+[ext_resource type="Resource" uid="uid://dv7jfgiyicub4" path="res://game_scene/card_scene/card_data/green_card.tres" id="11_adbct"]
+[ext_resource type="Resource" uid="uid://dyejhtqme0v00" path="res://game_scene/card_scene/card_data/wild_card.tres" id="12_cvb1i"]
+[ext_resource type="Resource" uid="uid://dngmh5chqeyt4" path="res://game_scene/card_scene/card_data/buff_card.tres" id="13_f63yk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mmqx0"]
+shader = ExtResource("2_mw77h")
+shader_parameter/u_speed = 0.1
+shader_parameter/u_color_low = Color(0, 0, 0, 1)
+shader_parameter/u_color_mid_red = Color(0.11764706, 0.11764706, 0.11764706, 1)
+shader_parameter/u_color_high = Color(0.23529412, 0.23529412, 0.23529412, 1)
 
 [node name="GameScene" type="Node2D" unique_id=1284440777]
 script = ExtResource("1_8l73x")
 
-[node name="DiscardButton" type="Button" parent="." unique_id=515587221]
-offset_left = 39.0
-offset_top = 290.0
-offset_right = 111.0
-offset_bottom = 318.0
-theme_override_fonts/font = ExtResource("1_05euk")
-theme_override_font_sizes/font_size = 20
-text = "Discard"
+[node name="BackgroundCanvas" type="CanvasLayer" parent="." unique_id=555790140]
+layer = -1
+
+[node name="ColorRect" type="ColorRect" parent="BackgroundCanvas" unique_id=1099942586]
+material = SubResource("ShaderMaterial_mmqx0")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=97299903]
-offset_left = 272.0
+offset_left = 135.0
 offset_top = 24.0
-offset_right = 584.0
+offset_right = 580.0
 offset_bottom = 224.0
 color = Color(0, 0, 0, 1)
 
@@ -34,8 +48,66 @@ color = Color(0, 0, 0, 1)
 position = Vector2(176, 296)
 script = ExtResource("1_m1k14")
 card_scene = ExtResource("1_n4lbc")
-available_cards = Array[ExtResource("2_7ps1j")]([ExtResource("3_k340r"), ExtResource("5_e0oqy"), ExtResource("4_e0oqy")])
+available_cards = Array[ExtResource("2_7ps1j")]([ExtResource("3_k340r"), ExtResource("5_e0oqy"), ExtResource("4_e0oqy"), ExtResource("10_fx1fl"), ExtResource("11_adbct"), ExtResource("12_cvb1i"), ExtResource("13_f63yk")])
+max_discards = 4
+max_hand_width = 432.0
 card_spacing = 84.0
 pop_in_duration = 0.25
 drag_threshold = 8.0
 selected_card_lift = 18.0
+
+[node name="UICanvas" type="CanvasLayer" parent="." unique_id=1346866969]
+
+[node name="ChoiceContainer" type="HBoxContainer" parent="UICanvas" unique_id=1064387708]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -60.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="PlayButton" type="Button" parent="UICanvas" unique_id=375389177]
+offset_left = 41.0
+offset_top = 274.0
+offset_right = 113.0
+offset_bottom = 302.0
+theme_override_fonts/font = ExtResource("1_05euk")
+theme_override_font_sizes/font_size = 20
+text = "Play
+"
+
+[node name="DiscardButton" type="Button" parent="UICanvas" unique_id=515587221]
+offset_left = 41.0
+offset_top = 304.0
+offset_right = 113.0
+offset_bottom = 332.0
+theme_override_fonts/font = ExtResource("1_05euk")
+theme_override_font_sizes/font_size = 20
+text = "Discard"
+
+[node name="DiscardsLabel" type="Label" parent="UICanvas" unique_id=2128930691]
+offset_left = 34.0
+offset_top = 334.0
+offset_right = 116.0
+offset_bottom = 344.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("1_05euk")
+theme_override_font_sizes/font_size = 10
+text = "Discards left: x/x"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AdvanceButton" type="Button" parent="UICanvas" unique_id=546630882]
+offset_left = 593.0
+offset_top = 189.0
+offset_right = 625.0
+offset_bottom = 217.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_fonts/font = ExtResource("1_05euk")
+theme_override_font_sizes/font_size = 20
+text = "Go!
+"

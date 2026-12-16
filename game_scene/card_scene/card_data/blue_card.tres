@@ -6,8 +6,10 @@
 
 [resource]
 script = ExtResource("1_y7chd")
+id = "Infantry"
+draw_weight = 20.0
 background = ExtResource("1_sb7xo")
-title_string = "Blue Card"
+title_string = "Infantry"
 character_image = ExtResource("2_35nis")
 description_string = "This bit tells you all about the unit in question with placeholder text."
 metadata/_custom_type_script = "uid://ci6qicksfwn7i"

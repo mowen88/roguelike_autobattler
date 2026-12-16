@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dyejhtqme0v00"]
+
+[ext_resource type="Texture2D" uid="uid://dyp46dci4xtef" path="res://game_scene/card_scene/card_images/backgrounds/wild.png" id="1_pd0pi"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="3_lin6t"]
+
+[resource]
+script = ExtResource("3_lin6t")
+id = "Wild"
+background = ExtResource("1_pd0pi")
+title_string = "Joker"
+description_string = "This bit tells you all about the unit in question with placeholder text."
+metadata/_custom_type_script = "uid://ci6qicksfwn7i"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dv7jfgiyicub4"]
+
+[ext_resource type="Texture2D" uid="uid://dqlm5dgbb3mc2" path="res://game_scene/card_scene/card_images/backgrounds/green.png" id="1_8otyf"]
+[ext_resource type="Texture2D" uid="uid://k15gjxlw31jo" path="res://game_scene/card_scene/card_images/characters/pink.png" id="2_4sh2a"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="3_telkf"]
+
+[resource]
+script = ExtResource("3_telkf")
+id = "Skirmisher"
+draw_weight = 20.0
+background = ExtResource("1_8otyf")
+title_string = "Skirmisher"
+character_image = ExtResource("2_4sh2a")
+description_string = "This bit tells you all about the unit in question with placeholder text."
+metadata/_custom_type_script = "uid://ci6qicksfwn7i"

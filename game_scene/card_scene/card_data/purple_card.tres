@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d3o4gjy7wxenj"]
+
+[ext_resource type="Texture2D" uid="uid://byylm4aqxet40" path="res://game_scene/card_scene/card_images/backgrounds/purple.png" id="1_bxenh"]
+[ext_resource type="Script" uid="uid://ci6qicksfwn7i" path="res://game_scene/card_scene/card_data/card_data.gd" id="2_gkgic"]
+
+[resource]
+script = ExtResource("2_gkgic")
+id = "Commander"
+draw_weight = 10.0
+background = ExtResource("1_bxenh")
+title_string = "Commander"
+description_string = "This bit tells you all about the unit in question with placeholder text."
+metadata/_custom_type_script = "uid://ci6qicksfwn7i"
